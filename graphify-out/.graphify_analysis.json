@@ -1,0 +1,225 @@
+{
+  "communities": {
+    "0": [
+      "app_card",
+      "app_countfor",
+      "app_cyr",
+      "app_esc",
+      "app_matches",
+      "app_norm",
+      "app_plural",
+      "app_renderchips",
+      "app_rendergrid",
+      "app_rub"
+    ],
+    "1": [
+      "json",
+      "post_catalog",
+      "re",
+      "scripts_build_data_caption_order_href",
+      "scripts_build_data_display_name",
+      "scripts_build_data_main",
+      "scripts_build_data_rationale_48",
+      "scripts_build_data_size_nums"
+    ],
+    "2": [
+      "html",
+      "pathlib",
+      "pil",
+      "scripts_build_data",
+      "scripts_build_data_order_url",
+      "scripts_build_data_rationale_2",
+      "urllib_parse"
+    ],
+    "3": [
+      "app",
+      "app_applytheme",
+      "app_goback",
+      "app_hidedetail",
+      "app_route",
+      "app_startparam"
+    ],
+    "4": [
+      "path",
+      "scripts_build_data_put_image",
+      "scripts_build_data_rationale_76",
+      "scripts_build_data_thumb_src",
+      "shutil"
+    ],
+    "5": [
+      "playwright_sync_api",
+      "scripts_shots",
+      "scripts_shots_rationale_2",
+      "sys",
+      "tools_cover"
+    ],
+    "6": [
+      "app_gophoto",
+      "app_slidecount",
+      "app_slideindex",
+      "app_updatenav"
+    ],
+    "7": [
+      "app_bind",
+      "app_haptic",
+      "app_opentg"
+    ],
+    "8": [
+      "app_edgebg",
+      "app_placenav",
+      "app_showdetail"
+    ],
+    "9": [
+      "scripts_sync_to_site",
+      "scripts_sync_to_site_sh__entry"
+    ]
+  },
+  "cohesion": {
+    "0": 0.26666666666666666,
+    "1": 0.39285714285714285,
+    "2": 0.2857142857142857,
+    "3": 0.4666666666666667,
+    "4": 0.5,
+    "5": 0.4,
+    "6": 0.8333333333333334,
+    "7": 0.6666666666666666,
+    "8": 0.6666666666666666,
+    "9": 1.0
+  },
+  "gods": [
+    {
+      "id": "app_bind",
+      "label": "bind()",
+      "degree": 11
+    },
+    {
+      "id": "scripts_build_data_main",
+      "label": "main()",
+      "degree": 9
+    },
+    {
+      "id": "app_showdetail",
+      "label": "showDetail()",
+      "degree": 8
+    },
+    {
+      "id": "app_rendergrid",
+      "label": "renderGrid()",
+      "degree": 6
+    },
+    {
+      "id": "scripts_build_data_put_image",
+      "label": "put_image()",
+      "degree": 6
+    },
+    {
+      "id": "app_updatenav",
+      "label": "updateNav()",
+      "degree": 6
+    },
+    {
+      "id": "scripts_build_data_display_name",
+      "label": "display_name()",
+      "degree": 5
+    },
+    {
+      "id": "app_gophoto",
+      "label": "goPhoto()",
+      "degree": 5
+    },
+    {
+      "id": "app_card",
+      "label": "card()",
+      "degree": 4
+    },
+    {
+      "id": "app_countfor",
+      "label": "countFor()",
+      "degree": 4
+    }
+  ],
+  "surprises": [
+    {
+      "source": "bind()",
+      "target": "goBack()",
+      "source_files": [
+        "app.js",
+        "app.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "note": "Bridges community 3 → community 7"
+    },
+    {
+      "source": "showDetail()",
+      "target": "esc()",
+      "source_files": [
+        "app.js",
+        "app.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 0 → community 8"
+    },
+    {
+      "source": "bind()",
+      "target": "renderGrid()",
+      "source_files": [
+        "app.js",
+        "app.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 0 → community 7"
+    },
+    {
+      "source": "caption_order_href()",
+      "target": "html",
+      "source_files": [
+        "scripts/build_data.py",
+        ""
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 2"
+    },
+    {
+      "source": "main()",
+      "target": "put_image()",
+      "source_files": [
+        "scripts/build_data.py",
+        "scripts/build_data.py"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "note": "Bridges community 1 → community 4"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `put_image()` connect `Thumbnail copy` to `Channel caption and sizes`, `Catalog build and order URL`?",
+      "why": "High betweenness centrality (0.028) - this node is a cross-community bridge."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 2 inferred relationships involving `bind()` (e.g. with `goBack()` and `route()`) actually correct?",
+      "why": "`bind()` has 2 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `display_name()` connect `Channel caption and sizes` to `Catalog build and order URL`?",
+      "why": "High betweenness centrality (0.018) - this node is a cross-community bridge."
+    },
+    {
+      "type": "verify_inferred",
+      "question": "Are the 2 inferred relationships involving `renderGrid()` (e.g. with `card()` and `matches()`) actually correct?",
+      "why": "`renderGrid()` has 2 INFERRED edges - model-reasoned connections that need verification."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `main()` connect `Channel caption and sizes` to `Catalog build and order URL`, `Thumbnail copy`?",
+      "why": "High betweenness centrality (0.015) - this node is a cross-community bridge."
+    }
+  ]
+}
