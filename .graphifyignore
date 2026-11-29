@@ -1,0 +1,13 @@
+# Граф только по коду. Картинки каталога и обложки в него не входят.
+.specify/
+.cursor/
+graphify-out/
+img/
+tools/cov/
+brand/*.png
+*.pdf
+.env
+.env.*
+*.token
+*.pem
+*.key
